@@ -7,6 +7,7 @@ import { errorHandler, unknownRoute } from './middleware/error.js';
 
 export function createApp() {
   const app = express();
+    app.set('trust proxy', 1);
   app.use(helmet());
   // Browsers from other origins get no CORS headers. Non-browser clients are unaffected.
   app.use(cors({ origin: env.corsOrigins, allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key'] }));

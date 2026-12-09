@@ -31,7 +31,7 @@ export async function login({ email, password }) {
   return createSession(user);
 }
 
-export async function register({ name, email, password }) {
+export async function register({ name, email, password,role=ROLES.STAFF }) {
   const passwordHash = await hashPassword(password);
   return runInTransaction(async () => {
     if (await userRepository.findOne({ email })) throw conflict('An account with this email already exists');
@@ -44,7 +44,7 @@ export async function register({ name, email, password }) {
         address: '',
         designation: 'Pharmacist',
         shift: 'Full day',
-        role: ROLES.STAFF,
+        role,
         status: STATUS.ACTIVE,
         permissions: [],
         tokenVersion: 0,

@@ -7,7 +7,7 @@ const range = { from: date.optional(), to: date.optional() };
 
 export const auth = {
   login: z.strictObject({ email, password: z.string().min(1).max(200) }),
-  register: z.strictObject({ name: text(80), email, password }),
+    register: z.strictObject({ name: text(80), email, password, role: z.enum(['ADMIN', 'STAFF']).default('STAFF') }),
   google: z.strictObject({ credential: z.string().min(1).max(8192) }),
   changePassword: z.strictObject({ currentPassword: z.string().min(1).max(200), newPassword: password }),
   profile: atLeastOne(z.strictObject({ name: text(80), phone, address: text(200) }).partial()),
